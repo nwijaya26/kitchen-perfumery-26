@@ -1,35 +1,36 @@
-# Kitchen Perfumery, round six: I am shrinking the batch on purpose.
-# The old 100g whole-gram version asked a first-timer to buy 20g of oils
-# and risk a big bottle on an untested blend, and its coarse 1-2-3-4g
-# ladder forced the fruity top up to a quarter of the oils while the
-# sweet base that defines this scent family sat at only about a third.
-# This version makes one small 30.0g bottle at a gentler 15% strength:
-# 4.5g of oils in 25.5g of alcohol. Every dose is at least 0.3g, so a
-# 0.1g kitchen scale can actually register each addition, and the
-# running totals let a beginner check the scale instead of guessing.
-# Iris stays the single biggest dose for the powdery heart, praline is
-# second, and patchouli drops to the smallest share so it grounds the
-# dry-down without turning the whole bottle earthy.
+# Kitchen Perfumery, round seven: the 30g batch was too timid.
+# At 15% its smallest notes were only 0.3g, where one 0.1g tick on a
+# kitchen scale is a third of the dose, so a beginner could follow
+# every instruction and still land far from the intended balance.
+# This version grows to a 40.0g bottle at 20%: 8.0g of oils in 32.0g
+# of alcohol, still one 50ml spray bottle, and now no note is under
+# 0.6g, so the same scale tick is at most a sixth of any dose. The
+# tare-once running totals stay, because checking add-against-total
+# at every note is what makes the weighing followable at all.
+# Iris is still the biggest dose for the powdery heart and praline
+# second; the sweet base carries nearly half the oils, patchouli
+# doubles to 0.6g so it actually grounds the dry-down, and the
+# pear-blackcurrant top stays a light lift rather than the main act.
 from pathlib import Path
 import os
 
-small_batch_recipe = (
+eight_gram_oil_recipe = (
     "Inspired-by La Vie Est Belle: original blend, public notes only.\n"
-    "Makes 30.0g EDP at 15%: 4.5g single-note fragrance oils + "
-    "25.5g perfumer's alcohol = 30.0g.\n"
-    "On a 0.1g kitchen scale, tare 50ml glass spray bottle once; add oils "
-    "base→heart→top (add→total): patchouli 0.3→0.3g, tonka bean 0.5→0.8g, "
-    "vanilla 0.5→1.3g, praline 0.8→2.1g; orange blossom 0.4→2.5g, "
-    "jasmine 0.4→2.9g, iris 0.9→3.8g; pear 0.4→4.2g, "
-    "blackcurrant 0.3→4.5g.\n"
+    "Makes 40.0g EDP at 20%: 8.0g fragrance oils (no note under 0.6g) + "
+    "32.0g perfumer's alcohol = 40.0g.\n"
+    "0.1g kitchen scale: tare 50ml glass spray bottle once; add "
+    "base→heart→top (add→total), clean pipette each: patchouli 0.6→0.6g, "
+    "tonka bean 0.9→1.5g, vanilla 1.0→2.5g, praline 1.4→3.9g; "
+    "orange blossom 0.6→4.5g, jasmine 0.7→5.2g, iris 1.6→6.8g; "
+    "pear 0.6→7.4g, blackcurrant 0.6→8.0g.\n"
     "1. Pipette dropwise near each total; swirl 10 seconds.\n"
-    "2. Away from flame, add alcohol to 30.0g. Cap, shake 30 seconds, "
+    "2. Away from flame, add alcohol to 40.0g. Cap, shake 30 seconds, "
     "label date.\n"
-    "3. Macerate 14 days dark/cool; shake 10 seconds daily week one, "
-    "then rest. Pear-blackcurrant lift, powdery iris, "
-    "praline-vanilla-tonka dry-down.\n"
-    "Patch test: dab inside elbow, wait 24 hours; wear only if skin "
-    "stays calm."
+    "3. Macerate 14 days dark/cool, shaking 10 seconds daily week one. "
+    "Pear-blackcurrant lift, powdery iris, praline-vanilla-tonka "
+    "dry-down.\n"
+    "Patch test: small dab inside elbow, wait 24 hours; wear only if "
+    "skin stays calm."
 )
 
 
@@ -39,7 +40,7 @@ def pour_entry_file() -> None:
     output_folder = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_folder.mkdir(parents=True, exist_ok=True)
     (output_folder / "entry.txt").write_text(
-        small_batch_recipe + "\n", encoding="utf-8"
+        eight_gram_oil_recipe + "\n", encoding="utf-8"
     )
 
 
