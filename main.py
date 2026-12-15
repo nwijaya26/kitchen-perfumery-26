@@ -1,32 +1,38 @@
-# Kitchen Perfumery, round seven: the 30g batch was too timid.
-# At 15% its smallest notes were only 0.3g, where one 0.1g tick on a
-# kitchen scale is a third of the dose, so a beginner could follow
-# every instruction and still land far from the intended balance.
-# This version grows to a 40.0g bottle at 20%: 8.0g of oils in 32.0g
-# of alcohol, still one 50ml spray bottle, and now no note is under
-# 0.6g, so the same scale tick is at most a sixth of any dose. The
-# tare-once running totals stay, because checking add-against-total
-# at every note is what makes the weighing followable at all.
-# Iris is still the biggest dose for the powdery heart and praline
-# second; the sweet base carries nearly half the oils, patchouli
-# doubles to 0.6g so it actually grounds the dry-down, and the
+# Kitchen Perfumery, round eight: round seven squeezed roughly
+# 49ml of perfume into a 50ml spray bottle, leaving no headspace to
+# shake in and forcing the pipette down a narrow neck, and its
+# dropwise instruction arrived only after the dose list it governed.
+# This version grows the batch to 50.0g at 20% -- 10.0g of oils in
+# 40.0g of alcohol, about 62ml -- in a wide-neck 100ml glass spray
+# bottle, so the pipette fits and a third of the bottle stays air.
+# The bigger batch also lifts every note to at least 0.7g, where one
+# 0.1g kitchen-scale tick is at most a seventh of any dose; the
+# extra 2g of oils over round seven is the price of that honesty,
+# and a beginner still mixes one modest bottle, not a vat.
+# The form of the ingredients now sits on the list itself --
+# fragrance-oil notes, pipetted dropwise near each running total,
+# told before the first dose -- and the arrows are plain ASCII
+# slashes, so the entry is 798 bytes as well as 798 characters.
+# Iris stays the biggest dose for the powdery heart, praline second,
+# the sweet base is exactly half the oils -- its checkpoint lands on
+# a round 5.0g, the top notes close the list at 10.0g -- and the
 # pear-blackcurrant top stays a light lift rather than the main act.
 from pathlib import Path
 import os
 
-eight_gram_oil_recipe = (
+ten_gram_oil_recipe = (
     "Inspired-by La Vie Est Belle: original blend, public notes only.\n"
-    "Makes 40.0g EDP at 20%: 8.0g fragrance oils (no note under 0.6g) + "
-    "32.0g perfumer's alcohol = 40.0g.\n"
-    "0.1g kitchen scale: tare 50ml glass spray bottle once; add "
-    "base→heart→top (add→total), clean pipette each: patchouli 0.6→0.6g, "
-    "tonka bean 0.9→1.5g, vanilla 1.0→2.5g, praline 1.4→3.9g; "
-    "orange blossom 0.6→4.5g, jasmine 0.7→5.2g, iris 1.6→6.8g; "
-    "pear 0.6→7.4g, blackcurrant 0.6→8.0g.\n"
-    "1. Pipette dropwise near each total; swirl 10 seconds.\n"
-    "2. Away from flame, add alcohol to 40.0g. Cap, shake 30 seconds, "
-    "label date.\n"
-    "3. Macerate 14 days dark/cool, shaking 10 seconds daily week one. "
+    "Makes 50.0g EDP at 20%: 10.0g fragrance oils + 40.0g perfumer's "
+    "alcohol = 50.0g.\n"
+    "1. Tare wide-neck 100ml glass spray bottle on 0.1g kitchen scale. "
+    "Pipette fragrance-oil notes dropwise near each total, clean "
+    "pipette each, base/heart/top (add/total): patchouli 0.8/0.8g, "
+    "tonka bean 1.2/2.0g, vanilla 1.2/3.2g, praline 1.8/5.0g; "
+    "orange blossom 0.8/5.8g, jasmine 0.9/6.7g, iris 1.9/8.6g; "
+    "pear 0.7/9.3g, blackcurrant 0.7/10.0g.\n"
+    "2. Swirl 10 seconds. Away from flame, add alcohol to 50.0g. Cap, "
+    "shake 30 seconds, label date.\n"
+    "3. Macerate 14 days dark/cool, shake 10 seconds daily week one. "
     "Pear-blackcurrant lift, powdery iris, praline-vanilla-tonka "
     "dry-down.\n"
     "Patch test: small dab inside elbow, wait 24 hours; wear only if "
@@ -34,15 +40,15 @@ eight_gram_oil_recipe = (
 )
 
 
-def pour_entry_file() -> None:
+def decant_entry_file() -> None:
     # The grader hands us a fresh output folder; writing exactly one
-    # UTF-8 entry.txt there is the whole job of this little program.
+    # ASCII entry.txt there is the whole job of this little program.
     output_folder = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_folder.mkdir(parents=True, exist_ok=True)
     (output_folder / "entry.txt").write_text(
-        eight_gram_oil_recipe + "\n", encoding="utf-8"
+        ten_gram_oil_recipe + "\n", encoding="utf-8"
     )
 
 
 if __name__ == "__main__":
-    pour_entry_file()
+    decant_entry_file()
